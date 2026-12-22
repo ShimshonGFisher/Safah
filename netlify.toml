@@ -39,3 +39,20 @@
   from = "/concierge"
   to = "/"
   status = 301
+
+# ═══ MAYER DEMO ═══
+# Password-protected demo page at /demo. The page and its login live on our own
+# server (demo.amirahsr.org, Caddy basic auth). Netlify only forwards the
+# requests, so the password prompt and the page both come from there.
+# force = true so no file in this repo can ever shadow it.
+[[redirects]]
+  from = "/demo"
+  to = "https://demo.amirahsr.org/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/demo/*"
+  to = "https://demo.amirahsr.org/:splat"
+  status = 200
+  force = true
